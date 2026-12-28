@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
+
+{% seo %}
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+    <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <![endif]-->
+    {% include head-custom.html %}
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+
+        {% if site.logo %}
+          <img src="{{ site.logo | relative_url }}" alt="Gone Fishing!" />
+        {% endif %}
+
+        <nav class="category-nav" aria-label="Post categories">
+          <a href="{{ '/buildit/' | relative_url }}" {% if page.url == '/buildit/' or page.title contains 'BuildIt #' %}aria-current="page"{% endif %}>BuildIt</a>
+          <a href="{{ '/clickops/' | relative_url }}" {% if page.url == '/clickops/' or page.title contains 'ClickOps #' %}aria-current="page"{% endif %}>ClickOps</a>
+          <a href="{{ '/microblog/' | relative_url }}" {% if page.url == '/microblog/' or page.title contains 'MicroBlog #' %}aria-current="page"{% endif %}>MicroBlog</a>
+        </nav>
+
+      </header>
+      <section>
+
+      {{ content }}
+
+      </section>
+      <footer>
+        <p>&copy; 2026 {{ site.description }}</p>
+      </footer>
+    </div>
+  </body>
+</html>

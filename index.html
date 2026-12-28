@@ -1,0 +1,52 @@
+---
+---
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
+
+{% seo %}
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+    <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <![endif]-->
+    {% include head-custom.html %}
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+
+        {% if site.logo %}
+          <img src="{{ site.logo | relative_url }}" alt="Gone Fishing!" />
+        {% endif %}
+
+        <nav class="category-nav" aria-label="Post categories">
+          <a href="{{ '/buildit/' | relative_url }}" aria-current="page">BuildIt</a>
+          <a href="{{ '/clickops/' | relative_url }}">ClickOps</a>
+          <a href="{{ '/microblog/' | relative_url }}">MicroBlog</a>
+        </nav>
+
+      </header>
+      <section>
+
+        {% assign featured_posts = site.posts | where_exp: "post", "post.title contains 'BuildIt #'" %}
+        {% for post in featured_posts %}
+          <p class="view">
+            <a href="{{ post.url }}">{{ post.title }}</a><br />
+            by {{ post.author | default: site.author }} on {{ post.date | date: "%B %d, %Y" }}
+          </p>
+          {% unless forloop.last %}
+            <hr style="border: 0; border-top: 1px solid #e5e5e5; margin: 1rem 0;">
+          {% endunless %}
+        {% endfor %}
+
+      </section>
+      <footer>
+        <p>&copy; 2026 {{ site.description }}</p>
+      </footer>
+    </div>
+  </body>
+</html>

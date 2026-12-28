@@ -1,0 +1,7 @@
+title: Gone Fishing!
+description: blog.lukach.io
+logo: /images/lunker.png
+theme: jekyll-theme-minimal
+plugins:
+  - jekyll-feed
+url: https://blog.lukach.io
